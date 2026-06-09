@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --void: #0B1210;
+  --surface: #121E1A;
+  --card: rgba(20, 28, 26, 0.70);
+  --text-primary: #dde4e0;
+  --text-secondary: rgba(221, 228, 224, 0.65);
+  --text-muted: rgba(221, 228, 224, 0.40);
+  --border: rgba(255, 255, 255, 0.08);
+  --bg-nav: rgba(11, 18, 16, 0.95);
+  --aurora: #00F5D4;
+  --brasa: #E85C3A;
+  --ambar: #F5A623;
+  --oceano: #3A82D4;
+}
+
+[data-theme="light"] {
+  --void: #F0F4F2;
+  --surface: #FFFFFF;
+  --card: rgba(255, 255, 255, 0.90);
+  --text-primary: #0D1614;
+  --text-secondary: rgba(13, 22, 20, 0.65);
+  --text-muted: rgba(13, 22, 20, 0.40);
+  --border: rgba(0, 0, 0, 0.08);
+  --bg-nav: rgba(240, 244, 242, 0.95);
+  --aurora: #00B89C;
+  --brasa: #D44A28;
+  --ambar: #E09000;
+  --oceano: #2868B8;
+}
+
+/* Also support literal user requested prefix just in case */
+css[data-theme="light"] {
+  --void: #F0F4F2;
+  --surface: #FFFFFF;
+  --card: rgba(255, 255, 255, 0.90);
+  --text-primary: #0D1614;
+  --text-secondary: rgba(13, 22, 20, 0.65);
+  --text-muted: rgba(13, 22, 20, 0.40);
+  --border: rgba(0, 0, 0, 0.08);
+  --bg-nav: rgba(240, 244, 242, 0.95);
+  --aurora: #00B89C;
+  --brasa: #D44A28;
+  --ambar: #E09000;
+  --oceano: #2868B8;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Color system */
+  --color-void: var(--void);
+  --color-brasa: var(--brasa);
+  --color-foco: var(--oceano);
+  --color-lumi: var(--aurora);
+  --color-sonhos: var(--ambar);
+  --color-oceano: var(--oceano);
+  --color-surface: var(--surface);
+  --color-card-bg: var(--card);
+  --color-txt-primary: var(--text-primary);
+  --color-txt-secondary: var(--text-secondary);
+  --color-txt-muted: var(--text-muted);
+  --color-border-custom: var(--border);
+  --color-bg-nav: var(--bg-nav);
+
+  --color-chakra-root: #C0392B;
+  --color-chakra-sacral: #E67E22;
+  --color-chakra-solar: #F1C40F;
+  --color-chakra-heart: #27AE60;
+  --color-chakra-throat: #2980B9;
+  --color-chakra-third-eye: #8E44AD;
+  --color-chakra-crown: #D7BDE2;
+  --color-phosphor: #4AE060;
+}
+
+/* Custom Base / Utility Styles */
+body {
+  background-color: var(--void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Glassmorphism styling */
+.glass-panel {
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+
+.glass-heavy {
+  background: var(--card);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+
+/* Custom Scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Breath animations for Lumi elements */
+@keyframes breath {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+.animate-breath {
+  animation: breath 4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+/* Dash animation for constellation svg or paths */
+@keyframes dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+.animate-dash {
+  stroke-dasharray: 4;
+  animation: dash 20s linear infinite;
+}
+
+/* Spin slow */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 120s linear infinite;
+}
+
+/* Floating Confetti particles animations */
+@keyframes float {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(var(--tx, 20px), var(--ty, -20px)); }
+}
+.animate-float {
+  animation: float 10s infinite ease-in-out alternate;
+}
